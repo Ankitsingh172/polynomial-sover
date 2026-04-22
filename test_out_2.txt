@@ -1,0 +1,46 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: C:\Users\ankit\OneDrive\Desktop\numerical method\project
+plugins: anyio-4.12.1
+collected 7 items
+
+test_solver.py ....F..                                                   [100%]
+
+================================== FAILURES ===================================
+_____________________________ test_repeated_roots _____________________________
+
+    def test_repeated_roots():
+        # (x-2)^3 = x^3 - 6x^2 + 12x - 8 = 0
+        p = Polynomial([1, -6, 12, -8])
+        roots = solve_polynomial(p)
+>       assert_roots_close(roots, [2.0, 2.0, 2.0])
+
+test_solver.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+calculated_roots = array([2.00001885-1.38973658e-05j, 1.99997854-9.37513061e-06j,
+       2.00000261+2.32724964e-05j])
+analytical_roots = [2.0, 2.0, 2.0], tol = 1e-05
+
+    def assert_roots_close(calculated_roots, analytical_roots, tol=1e-5):
+        """
+        Helper function to check if roots match analytical roots.
+        We sort them by real and imag part to do 1-to-1 matching.
+        """
+        calc = sort_roots(clean_roots(calculated_roots))
+        anal = sort_roots(clean_roots(analytical_roots))
+    
+        assert len(calc) == len(anal), f"Expected {len(anal)} roots, got {len(calc)}"
+    
+        for c, a in zip(calc, anal):
+>           assert abs(c - a) < tol, f"Root mismatch: {c} != {a}"
+E           AssertionError: Root mismatch: (1.99997854-9.38e-06j) != 2.0
+E           assert 2.3420418441959267e-05 < 1e-05
+E            +  where 2.3420418441959267e-05 = abs(((1.99997854-9.38e-06j) - 2.0))
+
+test_solver.py:18: AssertionError
+---------------------------- Captured stdout call -----------------------------
+Warning: Durand-Kerner failed to converge. Falling back to companion matrix.
+=========================== short test summary info ===========================
+FAILED test_solver.py::test_repeated_roots - AssertionError: Root mismatch: (...
+========================= 1 failed, 6 passed in 1.55s =========================

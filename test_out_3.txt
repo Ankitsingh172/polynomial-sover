@@ -1,0 +1,9 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: C:\Users\ankit\OneDrive\Desktop\numerical method\project
+plugins: anyio-4.12.1
+collected 7 items
+
+test_solver.py .......                                                   [100%]
+
+============================== 7 passed in 1.36s ==============================
